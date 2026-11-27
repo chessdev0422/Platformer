@@ -178,7 +178,7 @@ if draw_char == text_length[page] && page == _total_pages_check
 	var _total_options_check = option_number-1;
 	if !option_hover
 	{
-		option_pos += menuDownKeyPressed - menuUpKeyPressed;
+		option_pos += keyboard_check_pressed(vk_down) - keyboard_check_pressed(vk_up);
 	}
 	option_pos = clamp(option_pos, 0, _total_options_check);
 	

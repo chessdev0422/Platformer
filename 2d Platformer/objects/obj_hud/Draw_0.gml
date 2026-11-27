@@ -53,15 +53,15 @@ if instance_exists(obj_player)
 	//draw the coin text
 	draw_text(_cam_x + (32 * _hud_scale), _cam_y + (64 * _hud_scale), "Coins: " + string(global.coins));
 	
-	if (_hp <= 2) {
+	if (_hp <= 2) && global.lowHealthVFX {
    
-	    pulse_timer += 0.05;
+	    pulse_timer += 0.025;
 	    
-	    var max_alpha = 0.225 + sin(pulse_timer) * 0.125;
+	    var max_alpha = 0.12 + sin(pulse_timer) * 0.04;
     
 	    var w = _cam_w;
 	    var h = _cam_h;
-	    var edge_thickness = 80 * _hud_scale; //thickness of the border scaled for 180p
+	    var edge_thickness = 45 * _hud_scale; //thickness of the border scaled for 180p
     
 	    draw_primitive_begin(pr_trianglestrip);
     

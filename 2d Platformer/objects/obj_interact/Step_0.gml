@@ -9,4 +9,5 @@ if interacting && (!global.paused || (global.paused && _i.otherShowing != noone)
 	}
 	global.paused = !global.paused;
 	interacting = false;
+	_i.acceptBlocked = true;
 }

@@ -1,5 +1,12 @@
-if (variable_global_exists("mp_grid")) && keyboard_check(ord("G")){
-    draw_set_alpha(0.4);
-    mp_grid_draw(global.mp_grid);
-    draw_set_alpha(1.0);
+if keyboard_check_pressed(ord("G"))
+{
+	mp_draw = !mp_draw;
+}
+
+
+if mp_draw
+{
+	draw_set_alpha(0.5);
+	mp_grid_draw(global.mp_grid);
+	draw_set_alpha(1);
 }

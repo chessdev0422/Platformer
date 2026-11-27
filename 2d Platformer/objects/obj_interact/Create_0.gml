@@ -13,4 +13,4 @@ invAnims = array_create(invSlotsHeight * maxPages, 1); //an array to check which
 
 slot = spr_slot; //the slot sprite to draw
 
-hoveredItem = -1;
+pos = 0;

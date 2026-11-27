@@ -345,10 +345,6 @@ function load_game(_fileNum = 0)
 		maxHP = global.statData.current_max_health;
 	}
 	
-	if (instance_exists(obj_inventory_manager)) {
-	    obj_inventory_manager.hovered_item = -1;
-	}
-	
 	load_room();
 }
 
@@ -392,4 +388,25 @@ function load_controls()
     global.key_buy_multiple    = ini_read_real("Controls", "key_buy_multiple",    global.key_buy_multiple);
     
     ini_close();
+}
+
+//saving and loading preferences (menu)
+function scr_save_value(_key, _value, _save = false)
+{
+    ini_open("settings.ini");
+
+    if (_save)
+    {
+        ini_write_real("Settings", _key, _value);
+        ini_close();
+        return _value;
+    }
+
+    var _loaded = ini_read_real("Settings", _key, _value);
+	
+	show_debug_message("Loaded: " + string(_key) + " = " + string(_loaded));	
+	
+    ini_close();
+
+    return _loaded;
 }

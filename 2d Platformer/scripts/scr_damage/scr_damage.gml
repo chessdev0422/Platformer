@@ -48,7 +48,7 @@ function scr_take_damage( _damageObj, iframes = false)
 			if iframeTimer mod 5 == 0
 			{
 				//flashes
-				if image_alpha = 1
+				if image_alpha == 1
 				{
 					image_alpha = 0;
 				}
@@ -167,20 +167,20 @@ function scr_take_damage( _damageObj, iframes = false)
 		
 		
 		if iframes == false //enemies
+		{	
+		//clear the damage list
+		var _damageListSize = ds_list_size(damageList);
+		for (var i = 0; i < _damageListSize; i++)
 		{
-			//clear the damage list
-			var _damageListSize = ds_list_size(damageList);
-			for (var i = 0; i < _damageListSize; i++)
+			var _inst = ds_list_find_value(damageList, i)
+			if (!instance_exists(_inst)) || (!place_meeting(x, y, _inst))
 			{
-				var _inst = ds_list_find_value(damageList, i)
-				if (!instance_exists(_inst)) || (!place_meeting(x, y, _inst))
-				{
-					//remove the instance from the damage list and set i and the list size of damage list
-					//back by 1 to avoid any errors
-					ds_list_delete(damageList, i);
-					/*i--;
-					_damageListSize--;*/
-				}
+				//remove the instance from the damage list and set i and the list size of damage list
+				//back by 1 to avoid any errors
+				ds_list_delete(damageList, i);
+				i--;
+				_damageListSize--;
 			}
+		}
 	}
-}
+}/**/

@@ -109,16 +109,26 @@ if mapShowing {
 		{
 			dragging_map = false;
 		}
+	} else {
+		if keyboard_check_pressed(vk_right)
+		{
+			map_pan_x += 5;
+		}
+		if keyboard_check_pressed(vk_left)
+		{
+			map_pan_x -= 5;
+		}
+		if keyboard_check_pressed(vk_down)		
+		{
+			map_pan_y -= 5;
+		}
+		if keyboard_check_pressed(vk_up)
+		{
+			map_pan_y += 5;
+		}
 	}
-
-	var pan_speed = 5;
-
-	if menuRightKey { map_pan_x += pan_speed };
-	if menuLeftKey { map_pan_x -= pan_speed };
-	if menuDownKey { map_pan_y += pan_speed };
-	if menuUpKey { map_pan_y -= pan_speed };
 	
-
+	
 	map_pan_x = clamp(map_pan_x, 0, max(0, total_width - scaled_room_w));
 	map_pan_y = clamp(map_pan_y, 0, max(0, total_height - scaled_room_h));
 	
@@ -151,28 +161,47 @@ if mapShowing {
 	var _xsh = sprite_get_height(closeSpr);
 	var _xxx = closeStartX + cam_x + _xsw/2;
 	var _xyy = closeStartY + cam_y + _xsh/2;
-
+	
+	
+	if keyboard_check_pressed(vk_escape)
+	{
+		global.paused = false;
+		mapShowing = false;
+	}
 	if point_in_rectangle(_mouse_x, _mouse_y, _xxx - _xsw/2, _xyy - _xsh/2, _xxx + _xsw/2, _xyy + _xsh/2)
 	{
-		closeAnim = lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
+		closeAnim = 1;//lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
+		
+		var sprite = closeSpr;
+			
+		var _tex = sprite_get_texture(sprite, 0);
+		var _tex_w = texture_get_texel_width(_tex);
+		var _tex_h = texture_get_texel_height(_tex);
 
+		shader_set(shd_outline);
+		shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+		shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
+
+		
 		if mouse_check_button_pressed(mb_left) || mouse_check_button_pressed(mb_right)
 		{
 			mapShowing = false;
 			global.paused = false;
 		}				
 	} else {
-		closeAnim = lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
+		closeAnim = 1;//lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
 	}
 
 	draw_sprite_ext(closeSpr, 0, _xxx, _xyy, 1 * closeAnim, 1 * closeAnim, 0, c_white, 1);
+	
+	shader_reset();
 }
 else
 {
 	dragging_map = false;
 }
-
-if !mapShowing && !obj_inventory_manager.invShowing && !obj_inventory_manager.otherShowing //questsShowing etc
+/* mark out the minimap for now
+if !global.paused
 {
 	if instance_exists(obj_warp) {exit;}
 

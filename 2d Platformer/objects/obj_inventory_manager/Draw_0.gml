@@ -48,28 +48,37 @@ if invShowing
 			var _isHover = false; //whether or not we are hovering a slot
 			var _iA = invAnims[i];
 			
-			if point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _sw) + _cam_x), ((_yy + _sh) + _cam_y))
+
+			var _isSelected = (i == pos);
+
+			if _isSelected {
+			    var _selectedPage = _display_index div maxItemsBeforeNextPage;
+			    var _selectedSlot = _display_index mod maxItemsBeforeNextPage;
+
+			    _isSelected = (_selectedPage == currentPage);
+			}
+			if point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _sw) + _cam_x), ((_yy + _sh) + _cam_y)) || _isSelected
 			{
 				_isHover = true;//we are hovering
 			}
 			
 			if _isHover
 			{
-				hoveredItem = i;
+				pos = i;
 				
 				itemDescDraw = _inv[i].description;
 				itemNameDraw = _inv[i].name;
 				descBufferTimer = descBufferFrames; //set the timer
 				
-				_iA = lerp(_iA, 1.02, 0.3);//lerp towards a bigger size
+				_iA = 1;//lerp(_iA, 1.02, 0.3);//lerp towards a bigger size
 				
-				if lmButton || rmButton
+				if lmButton || rmButton || acceptKey
 				{
-					_iA = 0.98;
+					_iA = 1;//0.98;
 				}
 				
 			} else {
-				_iA = lerp(_iA, 1, 0.5);//lerp towards 1, meaning no size change
+				_iA = 1;//lerp(_iA, 1, 0.5);//lerp towards 1, meaning no size change
 			}
 			
 			var _sizeMod = _iA;//modify the slot size based on the lerped position
@@ -78,6 +87,17 @@ if invShowing
 			draw_sprite_ext(slot, 0, ((_xx + _sw/2) + _cam_x), ((_yy + _sh/2) + _cam_y), inv_scale * _sizeMod, inv_scale * _sizeMod, 0, c_white, 1);
 			
 			var _item_spr = _inv[i].icon;
+			
+			if _isHover
+			{
+				var _outline_w = sprite_get_width(spr_slot_outline);
+			    var _outline_h = sprite_get_height(spr_slot_outline);
+			    
+			    var _outline_scale_x = (inv_scale * _sizeMod) + (5 / _outline_w);
+			    var _outline_scale_y = (inv_scale * _sizeMod) + (5 / _outline_h);
+			    
+			    draw_sprite_ext(spr_slot_outline, 0, ((_xx + _sw/2) + _cam_x), ((_yy + _sh/2) + _cam_y), _outline_scale_x, _outline_scale_y, 0, c_white, 1);
+			}
 			
 			var _isw = sprite_get_width(_item_spr)/2;
 			var _ish = sprite_get_height(_item_spr)/2;
@@ -147,10 +167,10 @@ if invShowing
 			var _y_scale = _hd * closePercent;
 			draw_sprite_ext(descBackground, 0, ((descBoxStartX) + _cam_x), ((descBoxStartY + (descBoxHeight / 2)) + _cam_y), _wd, _y_scale, 0, c_white, 1);
 			
-			if array_length(_inv) > 0 && hoveredItem >= 0 && hoveredItem < array_length(_inv) && _inv[hoveredItem] != -1
+			if array_length(_inv) > 0 && pos >= 0 && pos < array_length(_inv) && _inv[pos] != -1
 			{
 				var _sep_text = 6 * inv_scale;//offset from the starting x and y
-				var _desc = _inv[hoveredItem].description;//description text to draw
+				var _desc = _inv[pos].description;//description text to draw
 			
 				var _t_height = string_height("T") * 1.35 //height of the font
 			
@@ -174,9 +194,9 @@ if invShowing
 			var _name_y_scale = _hn * closePercent;
 			draw_sprite_ext(descBackground, 0, ((nameBoxStartX) + _cam_x), ((nameBoxStartY + (nameBoxHeight / 2)) + _cam_y), _wn, _name_y_scale, 0, c_white, 1);
 			
-			if array_length(_inv) > 0 && hoveredItem >= 0 && hoveredItem < array_length(_inv) && _inv[hoveredItem] != -1
+			if array_length(_inv) > 0 && pos >= 0 && pos < array_length(_inv) && _inv[pos] != -1
 			{
-				var _name = _inv[hoveredItem].name;
+				var _name = _inv[pos].name;
 			
 				var _offset_x = nameBoxWidth / 2;
 				var _offset_y = nameBoxHeight / 2;
@@ -212,10 +232,10 @@ if invShowing
 		draw_set_valign(fa_top);
 		
 		var _lw = headerDivLineWidth;
-var _slh = sprite_get_height(lineSpr);
-var _slyc = (headerDivLineLength) / _slh; // scale in the y
+		var _slh = sprite_get_height(lineSpr);
+		var _slyc = (headerDivLineLength) / _slh; // scale in the y
 
-draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1, _slyc, 0, c_white, image_alpha);
+		draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1, _slyc, 0, c_white, image_alpha);
 		
 		var _ctx = headerDivLineX + _sep + (16 * inv_scale);
 		var _cty = headerStartY + headerHeight/2;
@@ -244,24 +264,32 @@ draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1,
 		
 		if point_in_rectangle(_mouse_x, _mouse_y, ((_ax) + _cam_x), ((_ay) + _cam_y), ((_ax + _asw) + _cam_x), ((_ay + _ash) + _cam_y))
 		{
-			_aA = lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+			_aA = 1;//lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+				
+			var sprite = leftArrowSpr;
+			
+			var _tex = sprite_get_texture(sprite, 0);
+			var _tex_w = texture_get_texel_width(_tex);
+			var _tex_h = texture_get_texel_height(_tex);
+
+			shader_set(shd_outline);
+			shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+			shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
 				
 			if lmButton || rmButton
 			{
-				_aA = 0.98;
-				currentPage--;
-				if currentPage < 0
-				{
-					currentPage = currentMaxPage-1;
-				}
+				_aA = 1;//0.98;
+				inventory_select_page(currentPage - 1);
 			}
 		} else {
-			_aA = lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
+			_aA = 1;//lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
 		}
 		
 		var _laSizeMod = _aA;
 		
 		draw_sprite_ext(leftArrowSpr, 0, ((leftArrowStartX) + _cam_x), ((leftArrowStartY) + _cam_y), inv_scale * _laSizeMod, inv_scale * _laSizeMod, 0, c_white, 1);
+		
+		shader_reset();
 		
 		arrowAnims[0] = _aA;
 		
@@ -274,24 +302,30 @@ draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1,
 		
 		if point_in_rectangle(_mouse_x, _mouse_y, ((_ax - _asw) + _cam_x), ((_ay) + _cam_y), ((_ax) + _cam_x), ((_ay + _ash) + _cam_y))
 		{
-			_aA = lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
-				
+			_aA = 1;//lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+			
+			var sprite = rightArrowSpr;
+			
+			var _tex = sprite_get_texture(sprite, 0);
+			var _tex_w = texture_get_texel_width(_tex);
+			var _tex_h = texture_get_texel_height(_tex);
+
+			shader_set(shd_outline);
+			shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+			shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
+			
 			if lmButton || rmButton
 			{
-				_aA = 0.98;
-				currentPage++;
-				if currentPage >= currentMaxPage
-				{
-					currentPage = 0;
-				}
+				_aA = 1;//0.98;
+				inventory_select_page(currentPage + 1);
 			}
 		} else {
-			_aA = lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
+			_aA = 1;//lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
 		}
 		
-		var _laSizeMod = _aA;
-		
 		draw_sprite_ext(rightArrowSpr, 0, ((rightArrowStartX) + _cam_x), ((rightArrowStartY) + _cam_y), inv_scale * _laSizeMod, inv_scale * _laSizeMod, 0, c_white, 1);
+		
+		shader_reset();
 		
 		arrowAnims[1] = _aA;
 		
@@ -337,8 +371,7 @@ draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1,
 
 	    if (_isHover && (lmButton || rmButton)) {
 	        if (selectedTab != i) {
-	            selectedTab = i;
-	            currentPage = 0; //reset page when switching categories
+	            inventory_select_tab(i);
 	        }
 	    }
 
@@ -368,23 +401,52 @@ draw_sprite_ext(lineSpr, 0, headerDivLineX + _cam_x, headerDivLineY + _cam_y, 1,
 	var _xxx = closeStartX + _xsw/2;
 	var _xyy = closeStartY + _xsh/2;
 	
+	
+	if keyboard_check_pressed(vk_escape)
+	{
+		global.paused = false;
+		invShowing = false;
+	}
 	if point_in_rectangle(_mouse_x, _mouse_y, ((_xxx - _xsw/2) + _cam_x), ((_xyy - _xsh/2) + _cam_y), ((_xxx + _xsw/2) + _cam_x), ((_xyy + _xsh/2) + _cam_y))
 	{
-		closeAnim = lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
-				
+		closeAnim = 1;//lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
+		
+		var sprite = closeSpr;
+			
+		var _tex = sprite_get_texture(sprite, 0);
+		var _tex_w = texture_get_texel_width(_tex);
+		var _tex_h = texture_get_texel_height(_tex);
+
+		shader_set(shd_outline);
+		shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+		shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
+		
 		if lmButton || rmButton
 		{
 			invShowing = false;
 			global.paused = false;
 		}				
 	} else {
-		closeAnim = lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
+		closeAnim = 1;//lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
 	}
 	
 	draw_sprite_ext(closeSpr, 0, ((_xxx) + _cam_x), ((_xyy) + _cam_y), inv_scale * closeAnim, inv_scale * closeAnim, 0, c_white, 1);
+	
+	shader_reset();
+	
+	//count items in the current tab
+	var _tab_count = 0;
+
+	for (var i = 0; i < _inv_length; i++)
+	{
+	    if (_inv[i].category == selectedTab)
+	    {
+	        _tab_count++;
+	    }
+	}
 }
 var _os = otherShowing;
-if _os != noone
+if _os != noone && !acceptBlocked
 {
 	scr_get_controls();
 	
@@ -435,24 +497,29 @@ if _os != noone
 			var _isHover = false; //whether or not we are hovering a slot
 			var _iA = _os.invAnims[i];
 			
-			if point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _target_slot_width) + _cam_x), ((_yy + _slot_sh) + _cam_y))
+			if point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _target_slot_width) + _cam_x), ((_yy + _slot_sh) + _cam_y)) || pos == i
 			{
 				_isHover = true;//we are hovering
 			}
 			
-			if _isHover && _inv[i].amount != 0
+			if point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _target_slot_width) + _cam_x), ((_yy + _slot_sh) + _cam_y))
 			{
-				hoveredItem = i;
+			    pos = i;
+			}
+			
+			if (_isHover)
+			{
+				pos = i;
 				
 				itemDescDraw = _inv[i].description;
 				itemNameDraw = _inv[i].name;
 				descBufferTimer = descBufferFrames; //set the timer
 				
-				_iA = lerp(_iA, 1.02, 0.3);//lerp towards a bigger size
+				_iA = 1;//lerp(_iA, 1.02, 0.3);//lerp towards a bigger size
 				
-				if lmButton || rmButton
+				if ((lmButton || rmButton) && point_in_rectangle(_mouse_x, _mouse_y, ((_xx) + _cam_x), ((_yy) + _cam_y), ((_xx + _target_slot_width) + _cam_x), ((_yy + _slot_sh) + _cam_y))) || acceptKey
 				{
-					_iA = 0.98;
+					_iA = 1;//0.98;
 					var _item = _inv[i];
 					if buyMultipleKey 
 					{
@@ -469,7 +536,7 @@ if _os != noone
 				}
 				
 			} else {
-				_iA = lerp(_iA, 1, 0.5);//lerp towards 1, meaning no size change
+				_iA = 1;//lerp(_iA, 1, 0.5);//lerp towards 1, meaning no size change
 			}
 			
 			var _sizeMod = _iA;//modify the slot size based on the lerped position
@@ -479,6 +546,17 @@ if _os != noone
 			var _slot_cy = _yy + _slot_sh / 2;
 			
 			draw_sprite_ext(slot, 0, ((_slot_cx) + _cam_x), ((_slot_cy) + _cam_y), _slot_xscale * _sizeMod, _slot_yscale * _sizeMod, 0, _c, 1);
+			
+			if (_isHover)
+			{
+			    var _outline_w = sprite_get_width(spr_slot_outline);
+			    var _outline_h = sprite_get_height(spr_slot_outline);
+			    
+			    var _outline_scale_x = (_slot_xscale * _sizeMod) + (5 / _outline_w);
+			    var _outline_scale_y = (_slot_yscale * _sizeMod) + (5 / _outline_h);
+			    
+			    draw_sprite_ext(spr_slot_outline, 0, ((_slot_cx) + _cam_x), ((_slot_cy) + _cam_y), _outline_scale_x, _outline_scale_y, 0, c_white, 1);
+			}
 			
 			var _item_spr = _inv[i].icon;
 			
@@ -584,10 +662,10 @@ if _os != noone
 			var _y_scale = _hd * closePercent;
 			draw_sprite_ext(descBackground, 0, ((descBoxStartX) + _cam_x), ((descBoxStartY + (descBoxHeight / 2)) + _cam_y), _wd, _y_scale, 0, c_white, 1);
 			
-			if array_length(_inv) > 0 && hoveredItem >= 0 && hoveredItem < array_length(_inv) && _inv[hoveredItem] != -1
+			if array_length(_inv) > 0 && pos >= 0 && pos < array_length(_inv) && _inv[pos] != -1
 			{
 				var _sep_text = 6 * inv_scale;//offset from the starting x and y
-				var _desc = _inv[hoveredItem].description;//description text to draw
+				var _desc = _inv[pos].description;//description text to draw
 			
 				var _t_height = string_height("T") * 1.35 //height of the font
 			
@@ -611,9 +689,9 @@ if _os != noone
 			var _name_y_scale = _hn * closePercent;
 			draw_sprite_ext(descBackground, 0, ((nameBoxStartX) + _cam_x), ((nameBoxStartY + (nameBoxHeight / 2)) + _cam_y), _wn, _name_y_scale, 0, c_white, 1);
 			
-			if array_length(_inv) > 0 && hoveredItem >= 0 && hoveredItem < array_length(_inv) && _inv[hoveredItem] != -1
+			if array_length(_inv) > 0 && pos >= 0 && pos < array_length(_inv) && _inv[pos] != -1
 			{
-				var _name = _inv[hoveredItem].name;
+				var _name = _inv[pos].name;
 			
 				var _offset_x = nameBoxWidth / 2;
 				var _offset_y = nameBoxHeight / 2;
@@ -630,9 +708,21 @@ if _os != noone
 			gpu_set_scissor(_scissor);
 	}
 	
-	var _total_items_count = array_length(_inv);
+	//set the current max page - ensures -1 entries don't cause a crash, pretty important
+	var _total_items_count = 0;
+
+	for (var i = 0; i < _inv_length; i++)
+	{
+	    if (_inv[i] != -1)
+	    {
+	        _total_items_count++;
+	    }
+	}
+
 	_os.currentMaxPage = max(1, ceil(_total_items_count / _os.invSlotsHeight));
 	
+	
+	//arrows-----
 	var _aA = arrowAnims[0];
 	
 	var _ax = leftArrowStartX;
@@ -642,22 +732,30 @@ if _os != noone
 	
 	if point_in_rectangle(_mouse_x, _mouse_y, ((_ax) + _cam_x), ((_ay) + _cam_y), ((_ax + _asw) + _cam_x), ((_ay + _ash) + _cam_y))
 	{
-		_aA = lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+		_aA = 1;//lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+		
+		var sprite = leftArrowSpr;
+			
+		var _tex = sprite_get_texture(sprite, 0);
+		var _tex_w = texture_get_texel_width(_tex);
+		var _tex_h = texture_get_texel_height(_tex);
+
+		shader_set(shd_outline);
+		shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+		shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
 			
 		if lmButton || rmButton
 		{
-			_aA = 0.98;
-			_os.currentPage--;
-			if _os.currentPage < 0
-			{
-				_os.currentPage = _os.currentMaxPage - 1;
-			}
+			_aA = 1;//0.98;
+			pos = other_select_page(_os, _os.currentPage - 1);
 		}
 	} else {
-		_aA = lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
+		_aA = 1;//lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
 	}
 	
 	draw_sprite_ext(leftArrowSpr, 0, ((leftArrowStartX) + _cam_x), ((leftArrowStartY) + _cam_y), inv_scale * _aA, inv_scale * _aA, 0, c_white, 1);
+	
+	shader_reset();
 	
 	arrowAnims[0] = _aA;
 	
@@ -670,22 +768,30 @@ if _os != noone
 	
 	if point_in_rectangle(_mouse_x, _mouse_y, ((_ax - _asw) + _cam_x), ((_ay) + _cam_y), ((_ax) + _cam_x), ((_ay + _ash) + _cam_y))
 	{
-		_aA = lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+		_aA = 1;//lerp(_aA, 1.02, 0.3);//lerp towards a bigger size
+		
+		var sprite = rightArrowSpr;
 			
+		var _tex = sprite_get_texture(sprite, 0);
+		var _tex_w = texture_get_texel_width(_tex);
+		var _tex_h = texture_get_texel_height(_tex);
+
+		shader_set(shd_outline);
+		shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+		shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);
+		
 		if lmButton || rmButton
 		{
-			_aA = 0.98;
-			_os.currentPage++;
-			if _os.currentPage >= _os.currentMaxPage
-			{
-				_os.currentPage = 0;
-			}
+			_aA = 1;//0.98;
+			pos = other_select_page(_os, _os.currentPage + 1);
 		}
 	} else {
-		_aA = lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
+		_aA = 1;//lerp(_aA, 1, 0.5);//lerp towards 1, meaning no size change
 	}
 	
 	draw_sprite_ext(rightArrowSpr, 0, ((rightArrowStartX) + _cam_x), ((rightArrowStartY) + _cam_y), inv_scale * _aA, inv_scale * _aA, 0, c_white, 1);
+	
+	shader_reset();
 	
 	arrowAnims[1] = _aA;
 	
@@ -704,10 +810,26 @@ if _os != noone
 	var _xxx = closeStartX + _xsw/2;
 	var _xyy = closeStartY + _xsh/2;
 	
+	if keyboard_check_pressed(vk_escape)
+	{
+		otherShowing = noone;
+		global.paused = !global.paused;
+		obj_player.interactInst = noone;
+	}
 	if point_in_rectangle(_mouse_x, _mouse_y, ((_xxx - _xsw/2) + _cam_x), ((_xyy - _xsh/2) + _cam_y), ((_xxx + _xsw/2) + _cam_x), ((_xyy + _xsh/2) + _cam_y))
 	{
-		closeAnim = lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
+		closeAnim = 1;//lerp(closeAnim, 1.02, 0.3);//lerp towards a bigger size
 				
+		var sprite = closeSpr;
+			
+		var _tex = sprite_get_texture(sprite, 0);
+		var _tex_w = texture_get_texel_width(_tex);
+		var _tex_h = texture_get_texel_height(_tex);
+
+		shader_set(shd_outline);
+		shader_set_uniform_f(u_outline_offset, _tex_w, _tex_h);
+		shader_set_uniform_f(u_outline_color, 1.0, 1.0, 1.0, 1.0);		
+		
 		if lmButton || rmButton
 		{
 			otherShowing = noone;
@@ -715,8 +837,12 @@ if _os != noone
 			obj_player.interactInst = noone;
 		}				
 	} else {
-		closeAnim = lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
+		closeAnim = 1;//lerp(closeAnim, 1, 0.5);//lerp towards 1, meaning no size change
 	}
 	
 	draw_sprite_ext(closeSpr, 0, ((_xxx) + _cam_x), ((_xyy) + _cam_y), inv_scale * closeAnim, inv_scale * closeAnim, 0, c_white, 1);
+	
+	shader_reset();
 }
+
+acceptBlocked = false

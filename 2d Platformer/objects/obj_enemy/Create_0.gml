@@ -1,5 +1,3 @@
-scr_declare_damage_nonplayer(10); //set the current hp and set up damage
-
 enum enemy_states
 {
 	idle, 

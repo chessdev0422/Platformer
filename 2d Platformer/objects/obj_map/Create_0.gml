@@ -36,3 +36,6 @@ closeStartY = map_y;
 closeAnim = 1;
 
 depth = -100;
+
+u_outline_offset = shader_get_uniform(shd_outline, "u_outline_offset");
+u_outline_color = shader_get_uniform(shd_outline, "u_outline_color");

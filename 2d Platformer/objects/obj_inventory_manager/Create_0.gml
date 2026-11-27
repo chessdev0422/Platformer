@@ -1,5 +1,6 @@
 scr_controls_setup();
 
+
 depth = -100;
 
 global.inventory = []; //the inventory array
@@ -36,7 +37,7 @@ global.item_list = {
 		spr_chocolate_bar,
 		item_categories.consumables,
 		99,
-		"Consume_5"
+		"consume_5"
 	),
 }
 
@@ -66,8 +67,9 @@ invAnims = array_create(0); //an array to check which slot we are hovering over/
 //and consequently modifify the size (i.e. _sizeMod = invAnims[i]) using lerp
 
 slot = spr_slot; //the slot sprite to draw
+outline = spr_slot_outline; //the outline
 
-hoveredItem = -1;
+pos = 0;
 
 var _sep = 6 * inv_scale; //6 pixels inbetween the box and the inner inv
 
@@ -140,7 +142,7 @@ function use_item(_item_struct, _target)
     global.item_effects[$ _key](_target);
 }
 
-selectedTab = item_categories.consumables;//the current selected tab
+selectedTab = item_categories.resources;//the current selected tab
 tabStartX = 480 * inv_scale; //the starting x to draw the tab sidebar from
 tabStartY = 96 * inv_scale;//the starting y
 tabBarWidth = 32 * inv_scale; //width and height of the tab bar
@@ -204,3 +206,168 @@ closeStartX = innerStartX + innerWidth + (32 * inv_scale) + (32 * inv_scale); //
 closeStartY = innerStartY - (32 * inv_scale); 
 
 closeAnim = 1;
+
+pos = 0;
+
+//outline shader
+u_outline_offset = shader_get_uniform(shd_outline, "u_outline_offset");
+u_outline_color = shader_get_uniform(shd_outline, "u_outline_color");
+
+function inventory_get_index(_category, _displayIndex)
+{
+    var _counter = 0;
+    var _inv = global.inventory;
+
+    for (var i = 0; i < array_length(_inv); i++)
+    {
+        if (_inv[i].category != _category) continue;
+
+        if (_counter == _displayIndex)
+        {
+            return i;
+        }
+
+        _counter++;
+    }
+
+    return -1;
+}
+
+function inventory_select_tab(_newTab)
+{
+    selectedTab = _newTab;
+
+    if (selectedTab >= item_categories.total)
+    {
+        selectedTab = 0;
+    }
+
+    if (selectedTab < 0)
+    {
+        selectedTab = item_categories.total - 1;
+    }
+
+    currentPage = 0;
+
+    //select the first item in the new tab
+    pos = inventory_get_index(selectedTab, 0);
+}
+
+function inventory_select_page(_newPage)
+{
+    var _count = 0;
+    var _inv = global.inventory;
+
+    //count items in the current tab
+    for (var i = 0; i < array_length(_inv); i++)
+    {
+        if (_inv[i].category == selectedTab)
+        {
+            _count++;
+        }
+    }
+
+    var _maxPages = max(1, ceil(_count / maxItemsBeforeNextPage));
+
+    //find the current display position
+    var _displayPos = 0;
+    var _found = false;
+
+    for (var i = 0; i < array_length(_inv); i++)
+    {
+        if (_inv[i].category != selectedTab) continue;
+
+        if (i == pos)
+        {
+            _found = true;
+            break;
+        }
+
+        _displayPos++;
+    }
+	
+    //wrap around pages
+    if (_newPage >= _maxPages)
+    {
+        _newPage = 0;
+    }
+
+    if (_newPage < 0)
+    {
+        _newPage = _maxPages - 1;
+    }
+
+    currentPage = _newPage;
+
+    //get the number of items on the dest page
+    var _pageStart = currentPage * maxItemsBeforeNextPage;
+    var _itemsOnPage = min(maxItemsBeforeNextPage, _count - _pageStart);
+
+    if (_itemsOnPage <= 0)
+    {
+        pos = -1;
+        return;
+    }
+
+    //select the first item on the dest page
+	pos = inventory_get_index(selectedTab, _pageStart);
+}
+
+//other showing ---------
+function other_get_index(_other, _displayIndex)
+{
+    var _counter = 0;
+    var _inv = _other.inv;
+
+    for (var i = 0; i < array_length(_inv); i++)
+    {
+        if (_inv[i] == -1) continue;
+
+        if (_counter == _displayIndex)
+        {
+            return i;
+        }
+
+        _counter++;
+    }
+
+    return -1;
+}
+
+function other_select_page(_other, _newPage)
+{
+    var _count = 0;
+    var _inv = _other.inv;
+
+    //count valid shop items
+    for (var i = 0; i < array_length(_inv); i++)
+    {
+        if (_inv[i] != -1)
+        {
+            _count++;
+        }
+    }
+
+    var _maxPages = max(1, ceil(_count / _other.invSlotsHeight));
+
+    //wrap pages
+    if (_newPage >= _maxPages)
+    {
+        _newPage = 0;
+    }
+
+    if (_newPage < 0)
+    {
+        _newPage = _maxPages - 1;
+    }
+
+    _other.currentPage = _newPage;
+
+    //select first item on destination page
+    var _pageStart = _newPage * _other.invSlotsHeight;
+
+    return other_get_index(_other, _pageStart);
+}
+
+
+acceptBlocked = false;

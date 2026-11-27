@@ -924,7 +924,7 @@ ds_list_destroy(_list);
 var _aboutToLand = (!onGround && yspd > 0 && (_solidMeeting || _semiSolidMeeting));
 
 var _justStartedLanding = (!_wasOnGround && onGround);
-var _aboutToStartLanding = (_aboutToLand && sprite_index != landSpr && sprite_index != landSprDist);
+var _aboutToStartLanding = (_aboutToLand && sprite_index != landSpr && sprite_index != landSprDist && !_touchingWall);
 
 if isAttacking == true
 {
