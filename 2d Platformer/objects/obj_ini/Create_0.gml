@@ -27,3 +27,5 @@ global.musicVol = 1;
 global.brightness = 1;
 global.lowHealthVFX = true;
 
+global.playerDeath = false;
+

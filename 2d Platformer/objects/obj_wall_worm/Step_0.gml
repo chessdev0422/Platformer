@@ -68,7 +68,7 @@ switch (state)
         
         if (floor(image_index) == _firing_frame && !has_fired)
         {
-            /*
+			/*
             var _inst = instance_create_depth(x, y, 0, currentProjectile);
             with(_inst)
             {

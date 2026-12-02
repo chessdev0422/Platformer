@@ -53,7 +53,7 @@ if instance_exists(obj_player)
 	//draw the coin text
 	draw_text(_cam_x + (32 * _hud_scale), _cam_y + (64 * _hud_scale), "Coins: " + string(global.coins));
 	
-	if (_hp <= 2) && global.lowHealthVFX {
+	if (_hp <= 2) && global.lowHealthVFX && !global.playerDeath {
    
 	    pulse_timer += 0.025;
 	    
@@ -88,4 +88,71 @@ if instance_exists(obj_player)
 	
 	draw_set_alpha(1);
 	
+	if global.playerDeath
+	{
+		
+	    var _cam = view_camera[0];
+
+	    var _x = camera_get_view_x(_cam);
+	    var _y = camera_get_view_y(_cam);
+	    var _w = camera_get_view_width(_cam);
+	    var _h = camera_get_view_height(_cam);
+
+	    var _barProgress = clamp(deathAnimTimer / 5, 0, 1);
+	    var _barHeight = (_h * 0.2) * _barProgress;
+
+	    draw_set_color(c_black);
+	    draw_set_alpha(1);
+
+	    draw_rectangle(
+	        _x, _y,
+	        _x + _w, _y + _barHeight,
+	        false
+	    );
+
+	    draw_rectangle(
+	        _x, _y + _h - _barHeight,
+	        _x + _w, _y + _h,
+	        false
+	    );
+
+	    var _redProgress = clamp((deathAnimTimer - 5) / 7, 0, 1);
+	    var _redAlpha = 0.25 * _redProgress;
+
+	    draw_set_color(make_color_rgb(150, 0, 0));
+	    draw_set_alpha(_redAlpha);
+
+	    draw_rectangle(
+	        _x, _y,
+	        _x + _w, _y + _h,
+	        false
+	    );
+
+	    var _blackProgress = clamp((deathAnimTimer - 12) / 13, 0, 1);
+
+	    draw_set_color(c_black);
+	    draw_set_alpha(_blackProgress);
+
+	    draw_rectangle(
+	        _x, _y,
+	        _x + _w, _y + _h,
+	        false
+	    );
+
+	    draw_set_alpha(1);
+	    draw_set_color(c_white);
+		
+		
+		if deathAnimTimer == deathAnimFrames
+		{
+			with(obj_player)
+			{
+				if image_index < image_number - 1 || sprite_index == spr_player_idle
+				{
+					sprite_index = spr_player_death;
+					image_speed = 1;
+				}
+			}
+		}
+	}
 }

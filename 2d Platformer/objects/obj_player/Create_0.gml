@@ -1,4 +1,4 @@
-depth = -30;
+depth = -50;
 
 //controls setup
 scr_controls_setup();
@@ -88,6 +88,13 @@ wallJumpBufferFrames = 5;
 
 wallSliding = false;
 
+//ledges
+isClimbing = false;
+
+ledgeClimbSpd = 3; //speed is px per frame of the climb
+ledgeTargetX = 0; //target x and y
+ledgeTargetY = 0;
+
 //dashing--------------/
 
 dashTimer = 0;
@@ -137,6 +144,8 @@ attackSprUp = spr_player_up_attack;
 attackSprDown = spr_player_down_attack;
 attackSprJump = spr_player_jump_up_attack;
 dashSpr = spr_player_running;
+ledgeSpr[0] = spr_player_ledge_idle;
+ledgeSpr[1] = spr_player_ledge_climb;
 
 //state variables
 crouching = false;
@@ -209,3 +218,48 @@ finalAttackRecoveryFrames = 1/2 * 60; //1/2 seconds of a recovery period after a
 interactDist = 4;
 interactInst = noone;
 registeredInteract = false;
+
+stateNormal = function() {
+
+}
+stateLedge = function() {
+	if downKey
+	{
+		state = stateNormal;
+	}
+	if jumpKeyPressed && !isClimbing
+    {
+        isClimbing = true;
+        image_index = 0;
+		ledgeStartY = bbox_bottom;
+    }
+
+    if isClimbing
+    {
+		//move towards the target x
+        var _distX = ledgeTargetX - x;
+        var _distY = ledgeTargetY - y;
+
+        x += clamp(_distX, -ledgeClimbSpd, ledgeClimbSpd);
+        y += clamp(_distY, -ledgeClimbSpd, ledgeClimbSpd);
+		
+		var _progress = 1 - (abs(ledgeTargetY - y) / abs(ledgeTargetY - ledgeStartY));
+
+		image_index = clamp(_progress * (image_number - 1), 0, image_number - 1);
+		
+		if (floor(bbox_bottom) <= floor(ledgeTargetY))
+	    {
+	        isClimbing = false;
+	        state = stateNormal;
+	        xspd = 0;
+	        yspd = 0;
+	        exit;
+	    }
+		
+    }
+	
+	//handle the sprite index
+	sprite_index = ledgeSpr[isClimbing];
+
+}
+state = stateNormal;

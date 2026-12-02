@@ -1,8 +1,64 @@
 //show_debug_message(dashAttack);
 
+show_debug_message(sprite_index);
+
 scr_get_controls(); //access the controls
 
 mask_index = maskSpr;
+
+//check if the current sprite index is the death sprite, 
+	//then make sure the image doesn't wrap around
+	//and then allow the player to load back
+	if sprite_index == spr_player_death
+	{
+		if image_index >= image_number - 1
+		{
+			image_speed = 0;
+			if lmButton || rmButton || acceptKey
+			{			
+				load_game(global.current_save);
+			}
+		}
+	}
+
+//semi-state machine, we run the code normally below, any extra state checks, ledges, etc, we run here
+if state != stateNormal
+{
+	state();
+	exit;
+}
+
+#region damage and knockback
+scr_take_damage(obj_damage_player, true); //take damage from player damaging objects
+//check if we have died after taking damage
+	//if we have, exit
+	//then set the global.paused = true and our spr_index to be
+	//spr_player_idle (then after hud finishes anim, set to death) and image_speed = 0 (again 1 after hud)
+	if hp <= 0 
+	{
+		global.playerDeath = true;
+		global.paused = true;
+		sprite_index = spr_player_idle;
+		//image_speed = 0;
+		depth = -300; //draw over the death screen
+		exit;
+	}
+
+//knockback
+if knockBackTimer > 0
+{
+	knockBackTimer--;//subtract from the timer
+	scr_knockback(knockBackX, knockBackY, knockBackStrengthX, knockBackStrengthY); //run the knockback script
+	state = stateNormal;
+}
+
+if damageShaderTimer > 0
+{
+	damageShaderTimer--;
+} else { //subtract the damage shader timer
+	damageShader = false;
+}
+#endregion
 
 var _damaged = iframeTimer > 0; //if we were just damaged, we are unable to jump, attack, dash, etc
 
@@ -12,8 +68,6 @@ if global.paused
     jumpKeyPressed = false;
     jumpKeyBuffered = false;
     jumpKeyBufferTimer = 0;
-	xspd = 0;
-	sprite_index = idleSpr;
 }
 
 //testing / debugging -----------//
@@ -60,8 +114,7 @@ if global.paused
     jumpKeyPressed = false;
     jumpKeyBuffered = false;
     jumpKeyBufferTimer = 0;
-	xspd = 0;
-	sprite_index = idleSpr;
+	image_speed = 0;
 }
 
 
@@ -175,22 +228,6 @@ if (finalAttackRecoveryTimer > 0)
 }
 #endregion
 
-scr_take_damage(obj_damage_player, true); //take damage from player damaging objects
-
-//knockback
-if knockBackTimer > 0
-{
-	knockBackTimer--;//subtract from the timer
-	scr_knockback(knockBackX, knockBackY, knockBackStrengthX, knockBackStrengthY); //run the knockback script
-}
-
-if damageShaderTimer > 0
-{
-	damageShaderTimer--;
-} else { //subtract the damage shader timer
-	damageShader = false;
-}
-
 if global.hitPauseTimer > 0
 {
 	global.hitPauseTimer--;
@@ -206,11 +243,30 @@ if global.hitPause exit; //don't run any of the rest of the step event if hit "p
 var _wallCheckLeft = place_meeting(x - 1, y, obj_wall);
 var _wallCheckRight = place_meeting(x + 1, y, obj_wall);
 
+//------------ledge detection-------/
+var _atLedge = false;
+var _ledgeAboveOrBelow = -1;
+
+if (_wallCheckRight && rightKey) || (_wallCheckLeft && leftKey)
+{
+	//at a ledge?
+	var _pressed_dir = rightKey - leftKey;
+	var _horizontalWall = instance_place(x + sign(_pressed_dir), y, obj_wall);
+	
+	if _horizontalWall.object_index == obj_wall
+	{
+		if !position_meeting((sign(_pressed_dir) == 1 ? _horizontalWall.bbox_left : _horizontalWall.bbox_right), _horizontalWall.bbox_top - 1, obj_wall)
+		{
+			_atLedge = true;
+			var _ledgeAboveOrBelow = sign(bbox_top - _horizontalWall.bbox_top);
+		}
+	}
+}
+
 //slide only happens if touching the wall AND holding toward it while airborne
 var _isSlidingLeft = _wallCheckLeft && leftKey && !onGround && yspd >= 0;
 var _isSlidingRight = _wallCheckRight && rightKey && !onGround && yspd >= 0;
-var _touchingWall = _isSlidingLeft || _isSlidingRight;
-
+var _touchingWall = (_isSlidingLeft || _isSlidingRight) && _ledgeAboveOrBelow != -1;
 
 //get "unstuck" from walls that have moved into the player in the begin step
 
@@ -443,16 +499,19 @@ else
     
         if face != 0 { last_face = face; }
     }
-
-	//Apply acceleration ---- / //IMPORTANT, Before collisions
-	var _target_accel = 0;
-	if face != 0
+	
+	if knockBackTimer <= 0
 	{
-		_target_accel = accel; //acceleration
-	} else {
-		_target_accel = ff; //friction
+		//Apply acceleration ---- / //IMPORTANT, Before collisions
+		var _target_accel = 0;
+		if face != 0
+		{
+			_target_accel = accel; //acceleration
+		} else {
+			_target_accel = ff; //friction
+		}
+		xspd = lerp(xspd, target_xspd, _target_accel); //lerp
 	}
-	xspd = lerp(xspd, target_xspd, _target_accel); //lerp
 }
 
 if dashTimer > 0
@@ -896,7 +955,25 @@ if instance_exists(forgetSemiSolidWall) && !place_meeting(x, y, forgetSemiSolidW
 			y = _start_y;
 		}	
 	}
+	
+	//set the state to the ledge state
+	if _atLedge && _ledgeAboveOrBelow != sign(bbox_top - _horizontalWall.bbox_top) && yspd >= 0
+	{ 
+		//set the target x and y
+		if _pressed_dir == 1
+		{
+		    ledgeTargetX = _horizontalWall.bbox_left + (x - bbox_left) + 1;
+		}
+		else
+		{
+		    ledgeTargetX = _horizontalWall.bbox_right - (bbox_right - x) - 1;
+		}
 
+		ledgeTargetY = _horizontalWall.bbox_top - (bbox_bottom - y);
+		
+		y = _horizontalWall.bbox_top + sprite_get_yoffset(ledgeSpr[0]);
+		state = stateLedge;
+	}
 
 //sprite control------------/
 
@@ -926,7 +1003,11 @@ var _aboutToLand = (!onGround && yspd > 0 && (_solidMeeting || _semiSolidMeeting
 var _justStartedLanding = (!_wasOnGround && onGround);
 var _aboutToStartLanding = (_aboutToLand && sprite_index != landSpr && sprite_index != landSprDist && !_touchingWall);
 
-if isAttacking == true
+if state == stateLedge
+{
+
+}
+else if isAttacking == true
 {
 	switch(currentAttack)
 	{
@@ -971,7 +1052,7 @@ else if (_justStartedLanding || _aboutToStartLanding) {
 else if knockBackTimer > 0 {
     sprite_index = knockbackSpr;
 }
-else if _touchingWall {
+else if _touchingWall && _ledgeAboveOrBelow != -1 {
     sprite_index = slideSpr;
 }
 else if crouching = true {
@@ -1015,7 +1096,7 @@ else if abs(xspd) <= 0.1 {
     sprite_index = idleSpr;
 }
 
-//show_debug_message(sprite_index);
+show_debug_message(sprite_index);
 
 //create the attacking damage object at the very end of the step event, IMPORTANT -- need to make sure sprite index is set properly
 //then set the damage object sprite index, mask index, and x/y
