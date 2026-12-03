@@ -2,8 +2,10 @@ if global.paused {
 	image_speed = 0;
 	exit;
 	};
-	
-	image_speed = 1;
+
+mask_index = spr_bat_fly;
+
+image_speed = 1;
 
 event_inherited();
 
@@ -111,6 +113,7 @@ ds_list_destroy(_list);
 		}
 	}
 
+
 //damage shader
 if damageShaderTimer > 0
 {
@@ -118,6 +121,7 @@ if damageShaderTimer > 0
 } else {
 	damageShader = false;
 }
+
 
 //knockback
 if knockBackTimer > 0
@@ -142,107 +146,137 @@ if knockBackTimer > 0
 	
 }
 
-//grid recovery
-var _recoveringMove = false;
+//state machine logic
+if state == stateAttack && knockBackTimer <= 0 {
+	if (knockBackTimer <= 0)
+    {
+		stateAttack();
+	}
+} else {
 
-if (knockBackTimer <= 0)
-{
-	var _cellX = floor(x / CELL_SIZE);
-	var _cellY = floor(y / CELL_SIZE);
+	sprite_index = spr_bat_fly;
 
-	//check if current cell is blocked
-	if (mp_grid_get_cell(global.mp_grid, _cellX, _cellY) != 0)
+	//grid recovery
+	var _recoveringMove = false;
+
+	if (knockBackTimer <= 0)
 	{
-		var _destination = scr_find_open_cell(x, y);
+		var _cellX = floor(x / CELL_SIZE);
+		var _cellY = floor(y / CELL_SIZE);
 
-		if (_destination.found)
+		//check if current cell is blocked
+		if (mp_grid_get_cell(global.mp_grid, _cellX, _cellY) != 0)
 		{
-			_recoveringMove = true;
+			var _destination = scr_find_open_cell(x, y);
 
-			var _direction = point_direction(
-				x,
-				y,
-				_destination.x,
-				_destination.y
-			);
+			if (_destination.found)
+			{
+				_recoveringMove = true;
 
-			xspd = lengthdir_x(moveSpd, _direction);
-			yspd = lengthdir_y(moveSpd, _direction);
+				var _direction = point_direction(
+					x,
+					y,
+					_destination.x,
+					_destination.y
+				);
+
+				xspd = lengthdir_x(moveSpd, _direction);
+				yspd = lengthdir_y(moveSpd, _direction);
+			}
 		}
 	}
-}
-
-
-//state machine logic
-if (!_recoveringMove)
-{
-	switch(state)
-	{
-		//patroling
-		case enemy_states.idle:
-		break;
 	
-		//following
-		case enemy_states.chase:
-			if (pathTimer <= 0)
+	var _dist = point_distance(
+	    x,
+	    y,
+	    obj_player.x,
+	    obj_player.y - global.player_sprite_height
+	)
+	if (afterAttackRecoveryTimer > 0)
+	{
+	    afterAttackRecoveryTimer--;
+	}
+	else if (_dist <= attackRange)
+	{
+	    isAttacking = true;
+		state = stateAttack;
+	    attackTimer = 0;
+	    attackPhase = 0;
+
+	    attackDirection = point_direction(obj_player.x, obj_player.y, x, y);
+
+	    sprite_index = spr_bat_attack;
+	    image_index = 0;
+		
+		var _attack_dmg_inst = instance_create_depth(x, y, depth - 1, obj_damage_player);
+		with (_attack_dmg_inst)
+		{
+			mask_index = other.sprite_index;
+			sprite_index = other.sprite_index;
+			image_xscale = other.image_xscale * other.face;
+			//show_debug_message(mask_index);
+			follow = other;
+			image_index = other.image_index;
+			damage = other.damage;
+		}
+	}
+	
+	//pathfinding
+	if (!_recoveringMove)
+	{
+		if (pathTimer <= 0)
+		{
+			var _destination = scr_find_open_cell(obj_player.x, obj_player.y - global.player_sprite_height);
+
+			if (_destination.found)
 			{
-				var _destination = scr_find_open_cell(obj_player.x, obj_player.y - global.player_sprite_height);
+				path_found = mp_grid_path(
+					global.mp_grid,
+					path,
+					x,
+					y,
+					_destination.x,
+					_destination.y,
+					true
+				);
 
-				if (_destination.found)
+				if (path_found)
 				{
-					path_found = mp_grid_path(
-						global.mp_grid,
-						path,
-						x,
-						y,
-						_destination.x,
-						_destination.y,
-						true
-					);
+					pathIndex = 1;
+				}
+			}
 
-					if (path_found)
-					{
-						pathIndex = 1;
-					}
+			pathTimer = pathFrames;
+		}
+		else
+		{
+			pathTimer--;
+		}
+
+		if (path_found && knockBackTimer <= 0)
+		{
+			if (pathIndex < path_get_number(path))
+			{
+				var _targetX = path_get_point_x(path, pathIndex);
+				var _targetY = path_get_point_y(path, pathIndex);
+
+				var _arrive_dist = 2;
+				if (point_distance(x, y, _targetX, _targetY) <=_arrive_dist)
+				{
+					pathIndex++;
 				}
 
-				pathTimer = pathFrames;
-			}
-			else
-			{
-				pathTimer--;
-			}
-
-			if (path_found && knockBackTimer <= 0)
-			{
 				if (pathIndex < path_get_number(path))
 				{
-					var _targetX = path_get_point_x(path, pathIndex);
-					var _targetY = path_get_point_y(path, pathIndex);
+					var _direction = point_direction(
+						x,
+						y,
+						path_get_point_x(path, pathIndex),
+						path_get_point_y(path, pathIndex)
+					);
 
-					var _arrive_dist = 2;
-					if (point_distance(x, y, _targetX, _targetY) <=_arrive_dist)
-					{
-						pathIndex++;
-					}
-
-					if (pathIndex < path_get_number(path))
-					{
-						var _direction = point_direction(
-							x,
-							y,
-							path_get_point_x(path, pathIndex),
-							path_get_point_y(path, pathIndex)
-						);
-
-						xspd = lengthdir_x(moveSpd, _direction);
-						yspd = lengthdir_y(moveSpd, _direction);
-					}
-					else
-					{
-						xspd = 0;
-						yspd = 0;
-					}
+					xspd = lengthdir_x(moveSpd, _direction);
+					yspd = lengthdir_y(moveSpd, _direction);
 				}
 				else
 				{
@@ -250,13 +284,13 @@ if (!_recoveringMove)
 					yspd = 0;
 				}
 			}
-		break;
-	
-		//atacking
-		case enemy_states.attacking:
-		break;
+			else
+			{
+				xspd = 0;
+				yspd = 0;
+			}
+		}
 	}
-}
 
 
 //set the face
@@ -382,3 +416,4 @@ if (!_recoveringMove)
 	    if (!place_meeting(_other.x, _other.y - _pushY, obj_wall))
 	        _other.y -= _pushY;
 	}
+}

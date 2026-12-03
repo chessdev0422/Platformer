@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Player",
-    "path":"folders/Player.yy",
+    "name":"Movement",
+    "path":"folders/Player/Movement.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

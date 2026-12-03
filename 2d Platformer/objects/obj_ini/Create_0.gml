@@ -29,3 +29,5 @@ global.lowHealthVFX = true;
 
 global.playerDeath = false;
 
+global.enemyShowing = false;
+

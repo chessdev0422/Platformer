@@ -143,15 +143,16 @@ if instance_exists(obj_player)
 	    draw_set_color(c_white);
 		
 		
-		if deathAnimTimer == deathAnimFrames
+		if deathAnimTimer >= deathAnimFrames
 		{
 			with(obj_player)
 			{
-				if image_index < image_number - 1 || sprite_index == spr_player_idle
-				{
-					sprite_index = spr_player_death;
-					image_speed = 1;
-				}
+				if sprite_index != spr_player_death
+		        {
+		            sprite_index = spr_player_death;
+		            image_index = 0;
+		            image_speed = 1;
+		        }
 			}
 		}
 	}

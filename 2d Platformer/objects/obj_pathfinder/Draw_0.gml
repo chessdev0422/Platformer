@@ -3,6 +3,10 @@ if keyboard_check_pressed(ord("G"))
 	mp_draw = !mp_draw;
 }
 
+if keyboard_check_pressed(ord("H"))
+{
+	global.enemyShowing = !global.enemyShowing;
+}
 
 if mp_draw
 {

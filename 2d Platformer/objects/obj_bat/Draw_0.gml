@@ -1,3 +1,5 @@
+if !global.enemyShowing { exit; } 
+
 if damageShader
 {
 	shader_set(dmgFlashShd);

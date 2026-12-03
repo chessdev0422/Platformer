@@ -149,6 +149,7 @@
     {"id":{"name":"spr_player_ledge_climb","path":"sprites/spr_player_ledge_climb/spr_player_ledge_climb.yy",},},
     {"id":{"name":"spr_player_ledge_idle","path":"sprites/spr_player_ledge_idle/spr_player_ledge_idle.yy",},},
     {"id":{"name":"spr_player_portrait","path":"sprites/spr_player_portrait/spr_player_portrait.yy",},},
+    {"id":{"name":"spr_player_run_start","path":"sprites/spr_player_run_start/spr_player_run_start.yy",},},
     {"id":{"name":"spr_player_running","path":"sprites/spr_player_running/spr_player_running.yy",},},
     {"id":{"name":"spr_player_up_attack","path":"sprites/spr_player_up_attack/spr_player_up_attack.yy",},},
     {"id":{"name":"spr_player_walking","path":"sprites/spr_player_walking/spr_player_walking.yy",},},

@@ -1,3 +1,9 @@
+if global.paused {
+	image_speed = 0;
+	exit;
+}
+
+
 event_inherited();
 
 switch (state)
@@ -6,7 +12,7 @@ switch (state)
     {
         sprite_index = spr_wall_worm_idle;
         
-        // Wall tracking and facing update only happen while in IDLE
+        //wall tracking and facing update only happen while in IDLE
         switch(wall_dir)
         {
             case wall_dirs.right:
@@ -69,13 +75,16 @@ switch (state)
         if (floor(image_index) == _firing_frame && !has_fired)
         {
 			/*
-            var _inst = instance_create_depth(x, y, 0, currentProjectile);
-            with(_inst)
-            {
-                visible = false;
-                alarm[0] = 2;
-            }
-            has_fired = true;*/
+			if global.enemyShowing
+			{
+	            var _inst = instance_create_depth(x, y, 0, currentProjectile);
+	            with(_inst)
+	            {
+	                visible = false;
+	                alarm[0] = 2;
+	            }
+	            has_fired = true;
+			}*/
         }
         
         if (image_index >= image_number - sprite_get_speed(sprite_index) / game_get_speed(gamespeed_fps))

@@ -128,6 +128,7 @@ crouchMaskSpr = spr_player_crouching
 idleSpr = spr_player_idle;
 walkSpr[0] = spr_player_walking;
 walkSpr[1] = spr_player_running; 
+runStartSpr = spr_player_run_start;
 jumpSpr = spr_player_jumping;
 apexSpr = spr_player_jumping_apex;
 fallSpr = spr_player_falling
@@ -146,6 +147,10 @@ attackSprJump = spr_player_jump_up_attack;
 dashSpr = spr_player_running;
 ledgeSpr[0] = spr_player_ledge_idle;
 ledgeSpr[1] = spr_player_ledge_climb;
+
+
+runStartTimer = 0;
+runStartFrames = 4;
 
 //state variables
 crouching = false;

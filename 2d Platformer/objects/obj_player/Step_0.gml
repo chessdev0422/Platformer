@@ -1,25 +1,36 @@
 //show_debug_message(dashAttack);
 
-show_debug_message(sprite_index);
+//show_debug_message(image_index);
+//show_debug_message(sprite_index);
+//show_debug_message(image_speed);
 
 scr_get_controls(); //access the controls
+
 
 mask_index = maskSpr;
 
 //check if the current sprite index is the death sprite, 
 	//then make sure the image doesn't wrap around
 	//and then allow the player to load back
-	if sprite_index == spr_player_death
-	{
-		if image_index >= image_number - 1
-		{
-			image_speed = 0;
-			if lmButton || rmButton || acceptKey
-			{			
-				load_game(global.current_save);
-			}
-		}
-	}
+if global.playerDeath
+{
+    if sprite_index == spr_player_death
+    {
+        image_speed = 1;
+
+        if image_index >= image_number - 1
+        {
+            image_speed = 0;
+
+            if lmButton || rmButton || acceptKey
+            {
+                load_game(global.current_save);
+            }
+        }
+    }
+
+    exit;
+}
 
 //semi-state machine, we run the code normally below, any extra state checks, ledges, etc, we run here
 if state != stateNormal
@@ -34,7 +45,7 @@ scr_take_damage(obj_damage_player, true); //take damage from player damaging obj
 	//if we have, exit
 	//then set the global.paused = true and our spr_index to be
 	//spr_player_idle (then after hud finishes anim, set to death) and image_speed = 0 (again 1 after hud)
-	if hp <= 0 
+	if hp <= 0
 	{
 		global.playerDeath = true;
 		global.paused = true;
@@ -977,6 +988,11 @@ if instance_exists(forgetSemiSolidWall) && !place_meeting(x, y, forgetSemiSolidW
 
 //sprite control------------/
 
+if (abs(xspd) > 0.1 && moveType == 1 && runStartTimer <= 0
+&& (sprite_index == idleSpr || sprite_index == walkSpr[0])) {
+    runStartTimer = runStartFrames;
+}
+
 image_speed = 1;
 
 var _wasOnGround = onGround;
@@ -1089,7 +1105,15 @@ else if !onGround {
     }
 }
 else if abs(xspd) > 0.1 {
-    sprite_index = walkSpr[moveType];
+	if (runStartTimer > 0) {
+	    sprite_index = runStartSpr;
+	    image_index = 0;
+	    image_speed = 0;
+	    runStartTimer--;
+	} else {
+	    image_speed = 1;
+	    sprite_index = walkSpr[moveType];
+	}
 }
 else if abs(xspd) <= 0.1 {
     //idle
@@ -1111,7 +1135,7 @@ if _can_create_attack_inst
 		sprite_index = other.sprite_index;
 		image_xscale = other.image_xscale * other.last_face;
 		//show_debug_message(mask_index);
-		followPlayer = true;
+		follow = other;
 		image_index = other.image_index;
 		damage = _dmg;
 	}
