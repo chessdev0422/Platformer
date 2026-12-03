@@ -988,10 +988,21 @@ if instance_exists(forgetSemiSolidWall) && !place_meeting(x, y, forgetSemiSolidW
 
 //sprite control------------/
 
+
+//set the run-start transition
 if (abs(xspd) > 0.1 && moveType == 1 && runStartTimer <= 0
 && (sprite_index == idleSpr || sprite_index == walkSpr[0])) {
     runStartTimer = runStartFrames;
 }
+
+if (moveType == 1 && abs(xspd) > 0.1 && abs(prevXspd) > 0.1) {
+    if (sign(xspd) != sign(prevXspd)) {
+        runStartTimer = runStartFrames;
+    }
+}
+
+//set the previous xspd
+prevXspd = xspd;
 
 image_speed = 1;
 

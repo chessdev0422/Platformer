@@ -151,6 +151,7 @@ ledgeSpr[1] = spr_player_ledge_climb;
 
 runStartTimer = 0;
 runStartFrames = 4;
+prevXspd = 0;
 
 //state variables
 crouching = false;
