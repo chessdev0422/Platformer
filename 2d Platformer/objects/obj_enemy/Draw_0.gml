@@ -1,4 +1,4 @@
-if damageShader
+if damageShader && sprite_index != deathSpr
 {
 	shader_set(dmgFlashShd);
 }

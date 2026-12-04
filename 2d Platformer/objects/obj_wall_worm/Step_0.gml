@@ -3,8 +3,10 @@ if global.paused {
 	exit;
 }
 
-
 event_inherited();
+
+
+if sprite_index == deathSpr { exit; }
 
 switch (state)
 {

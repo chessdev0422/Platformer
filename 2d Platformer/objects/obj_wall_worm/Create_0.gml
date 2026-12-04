@@ -19,3 +19,5 @@ enum wall_dirs {
 	left,
 	down
 }
+
+deathSpr = spr_wall_worm_death;

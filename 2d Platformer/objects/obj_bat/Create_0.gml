@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+deathSpr = spr_bat_death;
+
 //set up 
 
 //knockback --------- /
@@ -35,10 +37,10 @@ attackWindupFrames = 20;
 attackFrames = 16;
 recoveryFrames = 24;
 
-attackSpeed = 5; //the speed of the attack
+attackSpeed = 8; //the speed of the attack
 attackDirection = 0; //the direction of the attack
 
-attackRange = attackFrames * attackSpeed - (2 * attackWindupFrames);
+attackRange = attackFrames * attackSpeed - (2 * attackWindupFrames) - 10;
 
 afterAttackRecoveryTimer = 0; //timer to keep track of after attacks recovery
 afterAttackRecoveryFrames = 2.5 * 60; //2.5 seconds after attack until next attack

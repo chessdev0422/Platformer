@@ -9,6 +9,9 @@ image_speed = 1;
 
 event_inherited();
 
+if sprite_index == deathSpr {
+	exit;
+}
 //get "unstuck" from walls that have moved into the enemy in the begin step
 
 //check from each direction
@@ -114,15 +117,6 @@ ds_list_destroy(_list);
 	}
 
 
-//damage shader
-if damageShaderTimer > 0
-{
-	damageShaderTimer--;
-} else {
-	damageShader = false;
-}
-
-
 //knockback
 if knockBackTimer > 0
 {
@@ -143,7 +137,17 @@ if knockBackTimer > 0
 	//knockback in the y
 	yspd = lengthdir_y(knockBackStrengthY, _direction);
 	
-	
+	//interrupt attacks
+    state = enemy_states.idle;
+    isAttacking = false;
+
+    with (obj_damage_player)
+    {
+        if (follow == other)
+        {
+            instance_destroy();
+        }
+    }
 }
 
 //state machine logic
@@ -196,7 +200,7 @@ if state == stateAttack && knockBackTimer <= 0 {
 	{
 	    afterAttackRecoveryTimer--;
 	}
-	else if (_dist <= attackRange)
+	else if (_dist <= attackRange) && knockBackTimer <= 0
 	{
 	    isAttacking = true;
 		state = stateAttack;
@@ -322,16 +326,6 @@ if state == stateAttack && knockBackTimer <= 0 {
 
 	//scoot right up to the wall
 	
-	face = -sign(xspd);
-	if face == 0 || knockBackTimer > 0
-	{
-		face = sign(x - obj_player.x);
-		if face == 0
-		{
-			face = 1;
-		}
-	}
-	
 	if place_meeting(x + xspd, y, obj_wall)
 	{
 		var _pixelCheck = _subPixel * sign(xspd);//sign of xpsd returns essentially the same thing as face
@@ -416,4 +410,15 @@ if state == stateAttack && knockBackTimer <= 0 {
 	    if (!place_meeting(_other.x, _other.y - _pushY, obj_wall))
 	        _other.y -= _pushY;
 	}
+	
+	if (knockBackTimer > 0 || xspd == 0)
+	{
+	    face = sign(x - obj_player.x);
+	}
+	else
+	{
+	    face = -sign(xspd);
+	}
+
+	if (face == 0) face = 1;
 }

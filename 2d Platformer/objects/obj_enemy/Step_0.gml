@@ -6,3 +6,8 @@ if damageShaderTimer > 0
 } else {
 	damageShader = false;
 }
+
+if hp <= 0 
+{
+	sprite_index = deathSpr;
+}

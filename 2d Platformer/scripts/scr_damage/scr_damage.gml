@@ -108,7 +108,7 @@ function scr_take_damage( _damageObj, iframes = false)
 					hp -= floor(_inst.damage); //subtract from the hp
 					
 					damageShader = true;//run the damage flash shader(red)
-					damageShaderTimer = 6;
+					damageShaderTimer = damageShaderFrames;
 					
 					if object_index == obj_player
 					{

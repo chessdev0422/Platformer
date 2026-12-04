@@ -6,4 +6,5 @@ if follow != noone && instance_exists(follow)
 	{
 		alarm[0] = 5;	
 	}
+	visible = false;
 }

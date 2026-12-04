@@ -173,7 +173,7 @@ scr_declare_damage_player();//initalize damage and iFrames
 
 damageShader = false;//whether or not to draw the damage shader
 damageShaderTimer = 0; //timer to keep track of shader
-damageShaderFrames = 30; //the length of the damage shader to last
+damageShaderFrames = 10; //the length of the damage shader to last
 
 //knockback
 knockBackX = 0;//the x to pass into the knockback function
