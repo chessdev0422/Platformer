@@ -1,3 +1,5 @@
+global.screenshakeVal = 1;
+
 scr_controls_setup();
 
 depth = -50;
@@ -35,7 +37,6 @@ shake_magnitude = 0;
 shake_remain = 0;
 
 var _cam_w = camera_get_view_width(_cam);
-global.screenshakeVal = 1;
 global.target_max_x = room_width - _cam_w;
 global.target_min_x = 0;
 global.target_max_y = room_height;

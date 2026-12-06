@@ -264,7 +264,7 @@ if (_wallCheckRight && rightKey) || (_wallCheckLeft && leftKey)
 	var _pressed_dir = rightKey - leftKey;
 	var _horizontalWall = instance_place(x + sign(_pressed_dir), y, obj_wall);
 	
-	if _horizontalWall.object_index == obj_wall
+	if instance_exists(_horizontalWall) && _horizontalWall.object_index == obj_wall
 	{
 		if !position_meeting((sign(_pressed_dir) == 1 ? _horizontalWall.bbox_left : _horizontalWall.bbox_right), _horizontalWall.bbox_top - 1, obj_wall)
 		{
@@ -990,15 +990,9 @@ if instance_exists(forgetSemiSolidWall) && !place_meeting(x, y, forgetSemiSolidW
 
 
 //set the run-start transition
-if (abs(xspd) > 0.1 && moveType == 1 && runStartTimer <= 0
-&& (sprite_index == idleSpr || sprite_index == walkSpr[0])) {
+if (moveType == 1 && abs(xspd) > 0.1 && runStartTimer <= 0
+&& (abs(prevXspd) <= 0.1 || sign(xspd) != sign(prevXspd))) {
     runStartTimer = runStartFrames;
-}
-
-if (moveType == 1 && abs(xspd) > 0.1 && abs(prevXspd) > 0.1) {
-    if (sign(xspd) != sign(prevXspd)) {
-        runStartTimer = runStartFrames;
-    }
 }
 
 //set the previous xspd

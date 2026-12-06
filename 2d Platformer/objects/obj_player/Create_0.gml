@@ -38,8 +38,8 @@ function check_for_semisolid_platform(_x, _y)
 face = 0; //-1 = left, 0 = not moving, 1 = right
 
 moveType = 0;
-moveSpd[0] = 3;//speed player moves at when walking
-moveSpd[1] = 5;//speed player moves at when running
+moveSpd[0] = 2;//speed player moves at when walking
+moveSpd[1] = 4;//speed player moves at when running
 
 xspd = 0; //current speed on x and y values
 yspd = 0;
@@ -50,14 +50,14 @@ accel = 0.2; //acceleration (amount to be interpolated by each step)
 ff = 1; //force of friction (amount to be interpolated by each step)
 
 //jumping---------------/
-grav = 0.35; //gravity
+grav = 0.45; //gravity
 
 terminal_vel[0] = 16; //cap the max falling speed
 terminal_vel[1] = 2;//the slide speed when touching a wall
 
 
-jumpSpd[0] = -7; //speed player jumps at
-jumpSpd[1] = -12//when bouncing
+jumpSpd[0] = -5.5; //speed player jumps at
+jumpSpd[1] = -7//when bouncing
 
 
 #macro BOUNCING 1 //bouncing

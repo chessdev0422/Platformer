@@ -79,11 +79,12 @@ var _final_x = x;
 var _final_y = y;
 
 if (shake_remain > 0) {
-    _final_x += random_range(-shake_remain, shake_remain);
-    _final_y += random_range(-shake_remain, shake_remain);
+	
+    _final_x += random_range(-shake_remain * global.screenshakeVal, shake_remain  * global.screenshakeVal);
+    _final_y += random_range(-shake_remain * global.screenshakeVal, shake_remain * global.screenshakeVal);
     
     //reduce shake strength over time
-    shake_remain = max(0, shake_remain - ((1 / shake_length) * shake_magnitude));
+    shake_remain = max(0, (shake_remain * global.screenshakeVal) - ((1 / shake_length) * shake_magnitude));
 }
 
 //set camera coords
