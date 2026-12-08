@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Tiles",
-    "path":"folders/Tiles.yy",
+    "name":"Base",
+    "path":"folders/Tiles/Base.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

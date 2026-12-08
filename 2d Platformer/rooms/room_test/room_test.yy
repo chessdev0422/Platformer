@@ -29,7 +29,7 @@
   ],
   "isDnd":false,
   "layers":[
-    {"$GMRInstanceLayer":"","%Name":"Instances","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
+    {"$GMRInstanceLayer":"","%Name":"Instances","depth":0,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_45D5DC73","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_45D5DC73","objectId":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":25.0,"scaleY":1.0,"x":128.0,"y":1152.0,},
         {"$GMRInstance":"v4","%Name":"inst_7C83C08C","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7C83C08C","objectId":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":4.0,"scaleY":5.0,"x":384.0,"y":992.0,},
         {"$GMRInstance":"v4","%Name":"inst_635D643D","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_635D643D","objectId":{"name":"obj_wall","path":"objects/obj_wall/obj_wall.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":4.0,"scaleY":11.0,"x":256.0,"y":800.0,},
@@ -63,16 +63,7 @@
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":591.5,"y":845.0,},
         {"$GMRInstance":"v4","%Name":"inst_5CA039F0","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_5CA039F0","objectId":{"name":"obj_textbox_button","path":"objects/obj_textbox_button/obj_textbox_button.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1408.0,"y":512.0,},
       ],"layers":[],"name":"Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
-    {"$GMRTileLayer":"","%Name":"Dirt","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Dirt","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":85,"SerialiseWidth":113,"TileCompressedData":[
-          -452,-2147483648,-49,0,-64,-2147483648,-49,0,-64,-2147483648,-49,0,-64,-2147483648,-50,0,2,-2147483648,
-          0,-61,-2147483648,-50,0,2,-2147483648,0,-61,-2147483648,-52,0,-61,-2147483648,-65,0,-48,-2147483648,
-          -65,0,-48,-2147483648,-65,0,-48,-2147483648,-66,0,-47,-2147483648,-66,0,-47,-2147483648,-68,0,-45,-2147483648,
-          -65,0,-48,-2147483648,-65,0,-48,-2147483648,-65,0,-48,-2147483648,-65,0,-48,-2147483648,-65,0,-48,-2147483648,
-          -59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,
-          -59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-54,-2147483648,
-          -59,0,-54,-2147483648,-59,0,-54,-2147483648,-59,0,-5817,-2147483648,
-        ],"TileDataFormat":1,},"tilesetId":{"name":"ts_dirt","path":"tilesets/ts_dirt/ts_dirt.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
-    {"$GMRTileLayer":"","%Name":"Stones","depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Stones","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":85,"SerialiseWidth":113,"TileCompressedData":[
+    {"$GMRTileLayer":"","%Name":"Stones","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Stones","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":85,"SerialiseWidth":113,"TileCompressedData":[
           -4156,0,2,1,3,-111,0,2,8,10,-31,0,1,1,-6,2,1,3,-72,0,2,8,10,-31,0,1,8,-6,9,1,10,-72,0,2,8,10,-31,0,1,
           8,-6,9,1,10,-20,0,2,1,3,-50,0,2,8,10,-31,0,1,8,-6,9,1,10,-20,0,2,8,10,-50,0,2,8,10,-31,0,1,8,-6,9,1,
           10,-20,0,2,8,10,-50,0,2,8,10,-31,0,1,8,-6,9,1,10,-20,0,2,8,10,-50,0,2,8,10,-31,0,1,8,-6,9,1,10,-20,0,
@@ -87,7 +78,7 @@
           -22,9,1,10,-89,0,1,8,-22,9,1,10,-89,0,1,8,-22,9,1,10,-89,0,1,8,-22,9,1,10,-89,0,1,8,-22,9,1,12,-25,2,
           1,3,-63,0,1,15,-48,16,1,17,-1298,0,
         ],"TileDataFormat":1,},"tilesetId":{"name":"ts_bricks","path":"tilesets/ts_bricks/ts_bricks.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
-    {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4288911733,"depth":300,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
+    {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4288911733,"depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
   "name":"room_test",
   "parent":{

@@ -15,7 +15,7 @@
           0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,9,-4,0,-131,
           9,-4,0,-131,9,-4,0,-131,9,-4,0,-118,9,-17,0,-118,9,-17,0,-118,9,-17,0,-118,9,-17,0,-118,9,-17,0,-118,
           9,-17,0,-118,9,-17,0,-100,9,-65,0,-70,9,-65,0,-70,9,-65,0,-70,9,-65,0,-1526,9,
-        ],"TileDataFormat":1,},"tilesetId":{"name":"ts_bricks","path":"tilesets/ts_bricks/ts_bricks.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
+        ],"TileDataFormat":1,},"tilesetId":{"name":"ts_layout","path":"tilesets/ts_layout/ts_layout.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4286144865,"depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
   "name":"room_ruins_entrance_1",

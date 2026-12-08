@@ -215,8 +215,11 @@ if state == stateAttack && knockBackTimer <= 0 {
 		var _attack_dmg_inst = instance_create_depth(x, y, depth - 1, obj_damage_player);
 		with (_attack_dmg_inst)
 		{
-			mask_index = other.sprite_index;
-			sprite_index = other.sprite_index;
+			var _hb_name = sprite_get_name(other.sprite_index) + "_hb";
+			var _hb_sprite = asset_get_index(_hb_name);
+			
+			mask_index = _hb_sprite;
+			sprite_index = _hb_sprite;
 			image_xscale = other.image_xscale * other.face;
 			//show_debug_message(mask_index);
 			follow = other;

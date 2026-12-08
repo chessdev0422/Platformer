@@ -4,22 +4,20 @@ if !instance_exists(follow) { exit; };
 
 
 //X------------/
-var _target_look_ahead = follow.last_face * 48;
-
 
 var _camWidth = camera_get_view_width(view_camera[0]);
 var _camHeight = camera_get_view_height(view_camera[0]);
 
+var _target_look_ahead = follow.last_face * 48;
+
 if global.dialogue {_target_look_ahead = 0};
 
-look_ahead = lerp(look_ahead, _target_look_ahead, 0.2);
+look_ahead = lerp(look_ahead, _target_look_ahead, 0.15);
+
+xTo = follow.x - _camWidth/2 + look_ahead;
 
 
-xTo = follow.x - _camWidth/2 + (look_ahead);
-
-
-//smoothly lerp
-x += (xTo - x) / 3;
+x += (xTo - x);
 
 
 //Y------------/
@@ -28,11 +26,11 @@ x += (xTo - x) / 3;
 yTo = follow.y - _camHeight/2 - global.player_sprite_height - 2;
 
 
-
-//smoothly lerp
 y += (yTo - y);
 
 
+
+//camera bounds
 if (!variable_instance_exists(id, "cam_min_x")) {
 	cam_min_x = 0;
 	cam_max_x = room_width - _camWidth;
@@ -60,9 +58,9 @@ if (_zone != noone) {
 }
 
 
-//smoothly lerp camera boundaries
-cam_min_x = lerp(cam_min_x, _target_min_x, 0.1);
-cam_max_x = lerp(cam_max_x, _target_max_x, 0.1);
+//camera boundaries
+cam_min_x = _target_min_x;
+cam_max_x = _target_max_x;
 
 
 //Y stays bound to standard room limits
@@ -80,7 +78,7 @@ var _final_y = y;
 
 if (shake_remain > 0) {
 	
-    _final_x += random_range(-shake_remain * global.screenshakeVal, shake_remain  * global.screenshakeVal);
+    _final_x += random_range(-shake_remain * global.screenshakeVal, shake_remain * global.screenshakeVal);
     _final_y += random_range(-shake_remain * global.screenshakeVal, shake_remain * global.screenshakeVal);
     
     //reduce shake strength over time
