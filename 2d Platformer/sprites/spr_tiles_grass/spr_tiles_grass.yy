@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"spr_tiles_grass",
   "bboxMode":0,
-  "bbox_bottom":0,
+  "bbox_bottom":49,
   "bbox_left":0,
-  "bbox_right":0,
+  "bbox_right":95,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"26b8ecba-9a6e-48de-9b65-e3545098309f","name":"26b8ecba-9a6e-48de-9b65-e3545098309f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"46c4043d-3a68-41a6-9bb1-ca318a3ac1a5","name":"46c4043d-3a68-41a6-9bb1-ca318a3ac1a5","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":64,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"12e097ee-e837-4aa7-8088-85296bc6f4ac","blendMode":0,"displayName":"default","isLocked":false,"name":"12e097ee-e837-4aa7-8088-85296bc6f4ac","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"54492b49-39e5-4f6f-a822-364f8aae62ab","blendMode":0,"displayName":"default","isLocked":false,"name":"54492b49-39e5-4f6f-a822-364f8aae62ab","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_tiles_grass",
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Forest",
-    "path":"folders/Tiles/Forest.yy",
+    "name":"Base",
+    "path":"folders/Tiles/Base.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"26b8ecba-9a6e-48de-9b65-e3545098309f","path":"sprites/spr_tiles_grass/spr_tiles_grass.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"715acbb6-4053-4a38-8e7d-d6d44e4c97ab","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"46c4043d-3a68-41a6-9bb1-ca318a3ac1a5","path":"sprites/spr_tiles_grass/spr_tiles_grass.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"87a5eea6-71f4-464d-8ed2-1af24a4b68ea","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":64,
+  "width":112,
 }
