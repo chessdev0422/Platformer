@@ -4,7 +4,7 @@
   "bboxMode":0,
   "bbox_bottom":47,
   "bbox_left":0,
-  "bbox_right":95,
+  "bbox_right":111,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"295653a6-c0f2-4262-9580-3fff478c4034","name":"295653a6-c0f2-4262-9580-3fff478c4034","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"cc48ce31-8c5e-4821-83a1-6ccd1df04ae1","name":"cc48ce31-8c5e-4821-83a1-6ccd1df04ae1","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":64,
+  "height":112,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"ab5d6983-e7c9-4345-88fa-29338a86085c","blendMode":0,"displayName":"default","isLocked":false,"name":"ab5d6983-e7c9-4345-88fa-29338a86085c","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"f586cc5d-15bf-41be-9092-a9063b3d584d","blendMode":0,"displayName":"default","isLocked":false,"name":"f586cc5d-15bf-41be-9092-a9063b3d584d","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_tiles_dirt",
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Base",
-    "path":"folders/Tiles/Base.yy",
+    "name":"Meadows",
+    "path":"folders/Tiles/Meadows.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"295653a6-c0f2-4262-9580-3fff478c4034","path":"sprites/spr_tiles_dirt/spr_tiles_dirt.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"8220f36a-12d4-4eea-9e1a-ffa1de82b431","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"cc48ce31-8c5e-4821-83a1-6ccd1df04ae1","path":"sprites/spr_tiles_dirt/spr_tiles_dirt.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"f75595a4-b25f-4672-b1f5-c0acc6bc1ab0","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
